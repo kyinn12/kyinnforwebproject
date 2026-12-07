@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ Final Exam Study Room</title>
+<style>
+:root{color-scheme:light;--bg:#f3f8f6;--panel:#fff;--text:#17332e;--muted:#4a6760;--line:#c5dbd2;--accent:#10634f;--tint:#e0f4eb;--wrong:#9a3426;--wrongbg:#fff0ed}
+[data-mode=dark]{color-scheme:dark;--bg:#101e1a;--panel:#192a24;--text:#edf8f2;--muted:#b2cec1;--line:#405e51;--accent:#9ceaca;--tint:#233f34;--wrong:#ffc0b4;--wrongbg:#452a28}
+[data-theme=blue]{--accent:#215a8d;--tint:#e9f4ff}[data-theme=amber]{--accent:#784711;--tint:#fff2dd}[data-theme=violet]{--accent:#654096;--tint:#f3eafd}
+[data-mode=dark] [data-theme=blue]{--accent:#abd6ff;--tint:#23394e}[data-mode=dark] [data-theme=amber]{--accent:#ffd399;--tint:#453523}[data-mode=dark] [data-theme=violet]{--accent:#dfc4ff;--tint:#3b3050}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif}main,.top{width:min(1080px,calc(100% - 36px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}.brand{font-weight:750}.brand span{color:var(--accent);margin-right:8px}button,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 13px;min-height:44px}button{cursor:pointer}button:hover,.card:hover{border-color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.hero{background:var(--tint);padding:clamp(24px,5vw,60px);border-radius:26px}.hero p{max-width:62ch}h1,h2,h3,p{margin:0 0 .55em}h1{font-size:clamp(2.15rem,6vw,4.1rem);line-height:1.06;letter-spacing:-.055em;max-width:15ch}h2{font-size:clamp(1.55rem,4vw,2rem);letter-spacing:-.035em;line-height:1.2}h3{font-size:1.08rem;line-height:1.35}p,.meta{color:var(--muted)}.meta{font-size:.86rem}.primary{display:inline-block;border:1px solid var(--accent);background:var(--accent);color:var(--panel);font-weight:750;text-decoration:none;padding:9px 15px;border-radius:10px}section{margin:30px 0}nav,.grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}nav{grid-template-columns:repeat(4,minmax(0,1fr))}.card,.box,fieldset,.lesson{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;min-width:0}.card{display:block;text-decoration:none;color:var(--accent);background:var(--tint);font-weight:750}.chapter summary{color:var(--accent);background:var(--tint);padding:15px;border-radius:12px;font-size:1.2rem;font-weight:750;cursor:pointer}.chapter{margin:12px 0;scroll-margin-top:16px}.chapter .grid{margin:12px 0}.lesson pre,pre{background:var(--tint);padding:12px;border-radius:8px;overflow:auto;font-size:.9rem;color:var(--text)}code{font-family:ui-monospace,monospace}.controls,.actions{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:14px 0}.controls label{display:grid;gap:4px;font-weight:650}.controls select{max-width:100%}fieldset{margin:0 0 16px}legend{font-weight:720;max-width:100%;padding:0 6px}.option{display:flex;gap:10px;align-items:baseline;padding:9px 10px;margin:6px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer;overflow-wrap:anywhere}.option:has(input:checked),.right{background:var(--tint);border-color:var(--accent)}.wrong{background:var(--wrongbg);border-color:var(--wrong)}input{accent-color:var(--accent)}.feedback{margin-top:10px;color:var(--text)}footer{padding:10px 0 25px}.quizhead{margin-bottom:6px}@media(max-width:660px){nav,.grid{grid-template-columns:1fr}.controls label{max-width:100%}}
+</style></head>
+<body><header class="top"><div class="brand"><span>C++</span> Study Room</div><button id="mode" type="button" aria-pressed="false">Dark mode</button></header>
+<main>
+<header class="hero"><h1>C++ Final Exam Study Room</h1><p>Review the four lectures in simple English. Practice multiple-choice questions and see how each answer works.</p><a class="primary" href="#practice">Start practice</a></header>
+<section aria-labelledby="study-title"><h2 id="study-title">Study paths</h2><nav id="paths" aria-label="Study paths"></nav><div id="chapters"></div></section>
+<section id="practice" aria-labelledby="practice-title"><h2 id="practice-title">Multiple-choice practice</h2><p>Pick a topic and a level. Choose one answer per question, then grade your attempt.</p>
+<div class="box controls"><label>Topic<select id="topic"><option value="all">All four lectures</option></select></label><label>Level<select id="level"><option>Easy</option><option>Medium</option><option>Hard</option><option value="all">All levels</option></select></label><button id="exceptions" type="button">Exception quiz</button></div>
+<h3 id="quiz-title" class="quizhead"></h3><form id="quiz"><div id="questions"></div><div class="actions"><button class="primary" id="grade" type="submit">Grade answers</button><button id="retry" type="button">Retry quiz</button></div></form>
+<p id="score" role="status" tabindex="-1"></p></section>
+<footer class="meta">Based on the four uploaded C++ lecture decks. Examples use C++17.</footer>
+</main>
+<noscript>This study room needs JavaScript to show the notes and grade the quiz.</noscript>
+<script>
+const chapters = [{"id": "OOP", "title": "Object-oriented programming", "theme": "mint", "lessons": [["12–24", "Classes, objects, and methods", "A class defines a type. Each object has its own member values. A method can read or change the current object's members. Use a dot to call a method on an object. The class definition ends with a semicolon."], ["25–30", "Encapsulation", "Members of a class are private by default. Make data private and give callers public methods that enforce rules. A getter reads a value. A setter can reject an invalid value."], ["31–40", "Constructors and this", "A constructor runs when an object is created. It has the class name and no return type. An initializer list initializes members before the constructor body. When a parameter hides a member, this->name selects the current object's member."], ["41–45, 59–63", "Vectors and const", "A vector\u003cStudent> stores Student objects. A loop using const Student& reads each object without copying it. A getter marked const can be called through that reference."]], "example": "class Student {\n    int grade;\npublic:\n    Student(int g) : grade(g) {}\n    int getGrade() const { return grade; }\n};\nStudent s(90);  // s.getGrade() returns 90"}, {"id": "Pointers", "title": "Pointers, references, and memory", "theme": "blue", "lessons": [["4–21", "Addresses and dereferencing", "If x holds 10, &x is its address. After int* p = &x, p holds that address and *p reads or changes x. A null pointer points to no object. Dereferencing it is undefined behavior."], ["22–34", "References and function parameters", "int& r = x makes r another name for x. Assigning to r changes x. A function parameter int n receives a copy, while int& n refers to the caller's variable. A pointer parameter receives a copy of an address and can still change the object at that address."], ["35–40, 52–59", "Arrays and bounds", "An array stores elements next to each other. p + 1 advances by one element. *(p + i) is the same as p[i]. A one-past-the-end pointer can mark the end of a loop, but dereferencing it is undefined behavior. const int* allows reading the pointed-to int through that pointer."], ["65", "Dynamic allocation", "Pair new T with delete and new T[n] with delete[]. After deletion, pointers to the object are dangling. Setting one pointer to nullptr leaves any other aliases dangling."]], "example": "int x = 10;\nint* p = &x;\n*p = 20;\nint& r = x;\nr += 5;  // x is now 25"}, {"id": "Files", "title": "File handling", "theme": "amber", "lessons": [["5–13", "Streams, paths, and modes", "Include \u003cfstream>. Use ifstream for reading, ofstream for writing, and fstream for both. A relative path starts from the program's working directory. A default ofstream truncates an existing file. Use ios::app to add lines at the end."], ["15–17", "Read and check the stream", "Check the stream after opening. while (getline(file, line)) runs the body only after a successful read. Checking eof() before reading can give an extra failed iteration. For output, also check for write failures."], ["21–29", "Parse student records", "Each line holds ID,Name,Score. Use stringstream to separate fields and stoi to convert numbers. Check how many characters stoi consumed so 12x is rejected. Require a positive ID, a nonempty name without commas, and a score from 0 to 100."], ["30–37", "Add, search, and update", "Add checks the ID for duplicates before appending. Search compares student IDs. Update loads valid records into a vector, modifies the matching element by reference, and rewrites the file with all valid records."]], "example": "std::ifstream file(\"students.txt\");\nif (!file) return 1;\nstd::string line;\nwhile (std::getline(file, line)) {\n    std::cout \u003c\u003c line \u003c\u003c '\\n';\n}"}, {"id": "Exceptions", "title": "Exception handling", "theme": "violet", "lessons": [["5–14", "Error types and validation", "A syntax error blocks compilation. A logical error can run and give the wrong result. A runtime problem happens during execution. Check both input extraction and allowed values. Integer division by zero has undefined behavior."], ["16–26", "try, throw, and catch", "Put an operation in try. A throw skips the remaining statements in that try block and transfers control to the first matching handler. Execution usually continues after the handlers. Catch standard exceptions by const std::exception& and read the message with what()."], ["28–42", "Pick the exception and check first", "The lecture uses invalid_argument for bad input, out_of_range for a score outside its allowed range, and runtime_error when an operation cannot finish. Validate an ATM withdrawal before subtracting it from the balance."], ["43–49", "Recover input and handle errors from functions", "After bad numeric input, call cin.clear() to reset flags, then cin.ignore(numeric_limits\u003cstreamsize>::max(), '\\n') to discard the rest of the line. Stop retrying at EOF. A function can throw and let its caller handle the error."], ["50–76", "Smart Banking project", "The loop offers check balance, deposit, withdrawal, and exit. Check that amounts are positive and finite, and that a withdrawal fits the balance. Put the handler inside the menu loop so the next iteration can ask for another choice."]], "example": "try {\n    if (score \u003c 0 || score > 100)\n        throw std::out_of_range(\"Score must be 0–100\");\n} catch (const std::exception& e) {\n    std::cout \u003c\u003c e.what();\n}"}];
+const bank = [{"topic": "OOP", "level": "Easy", "question": "Which line creates an object of class Car, assuming a public default constructor?", "code": "", "options": ["Car;", "Car myCar;", "class myCar;", "myCar.Car();"], "answer": 1, "reason": "Car is the type and myCar is the object name."}, {"topic": "OOP", "level": "Easy", "question": "What is the default access for a member of a class?", "code": "", "options": ["private", "public", "protected", "It depends on the member type"], "answer": 0, "reason": "A class defaults to private access."}, {"topic": "OOP", "level": "Medium", "question": "Which line initializes grade before the constructor body runs?", "code": "", "options": ["Student(int g) { grade = g; }", "void Student(int g) {}", "Student(int g) : grade(g) {}", "int Student(int g);"], "answer": 2, "reason": "The member initializer list starts after the colon."}, {"topic": "OOP", "level": "Medium", "question": "Which declaration lets you call a getter through const Student&?", "code": "", "options": ["const int getGrade();", "int getGrade();", "void getGrade();", "int getGrade() const;"], "answer": 3, "reason": "The trailing const qualifies the method and its access to the current object."}, {"topic": "OOP", "level": "Hard", "question": "What does the final line print?", "code": "struct S { int n = 5; void set(int n) { n = n; } };\nS s; s.set(9); std::cout \u003c\u003c s.n;", "options": ["9", "5", "0", "It fails to compile"], "answer": 1, "reason": "Both occurrences of n inside set refer to the parameter. The member stays 5."}, {"topic": "OOP", "level": "Hard", "question": "A vector contains students with grades 50 and 60. What are its grades after this loop?", "code": "for (Student s : students) s.setGrade(100);", "options": ["100, 60", "50, 100", "50, 60", "100, 100"], "answer": 2, "reason": "Each loop iteration modifies a copy. Student& would modify the actual element."}, {"topic": "Pointers", "level": "Easy", "question": "Which expression gets the address of int x?", "code": "", "options": ["*x", "x", "int(x)", "&x"], "answer": 3, "reason": "The address-of operator & returns the address of x."}, {"topic": "Pointers", "level": "Easy", "question": "What does a valid int pointer store?", "code": "", "options": ["An address of an int object", "A copy of that int's value", "The number of bytes in an int", "A reference declaration"], "answer": 0, "reason": "The pointer value identifies where the object is stored."}, {"topic": "Pointers", "level": "Medium", "question": "What does this print?", "code": "int x = 4; int& r = x;\nr += 3; std::cout \u003c\u003c x;", "options": ["4", "7", "3", "An address"], "answer": 1, "reason": "r is an alias for x, so adding 3 through r changes x."}, {"topic": "Pointers", "level": "Medium", "question": "What does this print?", "code": "int a[] = {2, 6, 8}; int* p = a;\nstd::cout \u003c\u003c *(p + 2);", "options": ["2", "6", "8", "An address"], "answer": 2, "reason": "p + 2 points to the third element, and * reads it."}, {"topic": "Pointers", "level": "Hard", "question": "What prints?", "code": "int x = 3, y = 9; int* p = &x; int& r = x;\np = &y; r = *p + 1;\nstd::cout \u003c\u003c x \u003c\u003c ' ' \u003c\u003c y;", "options": ["3 10", "3 9", "10 10", "10 9"], "answer": 3, "reason": "p now points to y, while r still refers to x. The assignment changes x to 10."}, {"topic": "Pointers", "level": "Hard", "question": "Which statement about this code is correct?", "code": "int* p = new int[3]{1, 2, 3}; int* q = p;\ndelete[] p; p = nullptr;", "options": ["q is dangling", "q is automatically null", "q still safely reads 1", "delete[] is the wrong form"], "answer": 0, "reason": "delete[] releases the array. Assigning nullptr to p does not change q."}, {"topic": "Files", "level": "Easy", "question": "Which type is normally used to read a file?", "code": "", "options": ["ofstream", "ifstream", "ostream", "stringstream"], "answer": 1, "reason": "ifstream is the input file stream from \u003cfstream>."}, {"topic": "Files", "level": "Easy", "question": "Which mode adds output at the end of a file?", "code": "", "options": ["ios::in", "ios::trunc", "ios::app", "ios::binary"], "answer": 2, "reason": "ios::app writes at the end and keeps existing contents."}, {"topic": "Files", "level": "Medium", "question": "How many lines remain if this runs twice successfully?", "code": "std::ofstream out(\"scores.txt\");\nout \u003c\u003c \"Alice,90\\n\";", "options": ["2", "0", "It depends on the number of original lines", "1"], "answer": 3, "reason": "Each default open truncates the file before writing one line."}, {"topic": "Files", "level": "Medium", "question": "Which loop processes only successfully read lines?", "code": "", "options": ["while (std::getline(file, line))", "while (!file.eof())", "while (file.is_open())", "while (true)"], "answer": 0, "reason": "getline tests the result of the actual read before entering the body."}, {"topic": "Files", "level": "Hard", "question": "For the record 105,Tom,12x, what does std::stoi(scoreText, &pos) do when scoreText is \"12x\"?", "code": "", "options": ["Returns 0 and sets pos to 3", "Throws invalid_argument", "Returns 12 and sets pos to 2", "Returns 12 and sets pos to 3"], "answer": 2, "reason": "stoi converts the numeric prefix. Compare pos with the full length to reject the trailing x."}, {"topic": "Files", "level": "Hard", "question": "A file has two valid records. You must change the first score and preserve both IDs without duplicates. Which sequence matches the lecture project?", "code": "", "options": ["Append the corrected first line", "Load both, change the matching element by reference, rewrite both", "Open output with truncation first, then load", "Load both, change a loop copy, save the original vector"], "answer": 1, "reason": "Loading first preserves the records. A reference changes the vector element that will be saved."}, {"topic": "Exceptions", "level": "Easy", "question": "Which keyword signals an exception?", "code": "", "options": ["catch", "return", "try", "throw"], "answer": 3, "reason": "throw signals the error and transfers control toward a matching handler."}, {"topic": "Exceptions", "level": "Easy", "question": "Which method gets a standard exception's message?", "code": "", "options": ["what()", "message()", "error()", "clear()"], "answer": 0, "reason": "what() returns the explanatory text."}, {"topic": "Exceptions", "level": "Medium", "question": "What prints?", "code": "try { std::cout \u003c\u003c \"A\"; throw 2; std::cout \u003c\u003c \"B\"; }\ncatch (int) { std::cout \u003c\u003c \"C\"; }\nstd::cout \u003c\u003c \"D\";", "options": ["ABCD", "ACD", "AC", "AD"], "answer": 1, "reason": "throw skips B, the handler prints C, and execution continues with D."}, {"topic": "Exceptions", "level": "Medium", "question": "After a failed numeric cin extraction on text, what order lets you retry on the next line?", "code": "", "options": ["ignore, then clear", "clear only", "clear, then ignore the rest of the line", "flush, then clear"], "answer": 2, "reason": "clear resets the failure flags so ignore can discard the bad input."}, {"topic": "Exceptions", "level": "Hard", "question": "Assume the function is called inside the shown try. What prints?", "code": "void f() { throw std::out_of_range(\"bad\"); }\n// Inside main\ntry { f(); }\ncatch (const std::exception&) { std::cout \u003c\u003c \"A\"; }\ncatch (const std::out_of_range&) { std::cout \u003c\u003c \"B\"; }", "options": ["B", "AB", "Nothing", "A"], "answer": 3, "reason": "Handlers are checked in order. The base-class handler already matches out_of_range."}, {"topic": "Exceptions", "level": "Hard", "question": "Balance starts at 100. After catching the exception, what is balance?", "code": "balance -= amount; // amount is 130\nif (balance \u003c 0) throw std::runtime_error(\"Too much\");", "options": ["−30", "100", "0", "130"], "answer": 0, "reason": "A caught exception does not undo assignments. Validate before subtracting."}, {"topic": "Exceptions", "level": "Easy", "question": "Which error is a program that runs but uses the wrong formula?", "code": "", "options": ["Syntax error", "Logical error", "File open error", "An automatic C++ exception"], "answer": 1, "reason": "The program executes but calculates the wrong result."}, {"topic": "Exceptions", "level": "Easy", "question": "What happens to catch when the try block finishes normally?", "code": "", "options": ["It runs twice", "It runs once", "It is skipped", "It exits main"], "answer": 2, "reason": "Without a throw reaching it, the handler is skipped."}, {"topic": "Exceptions", "level": "Easy", "question": "In the grade exercise, which score passes the 0–100 validation?", "code": "", "options": ["−1", "101", "120", "100"], "answer": 3, "reason": "Both endpoints, 0 and 100, are allowed."}, {"topic": "Exceptions", "level": "Medium", "question": "In the safe calculator, which check should happen before dividing a by b?", "code": "", "options": ["Check b == 0", "Check whether a == b", "Check a == 0", "Check whether a is positive"], "answer": 0, "reason": "A zero denominator must be rejected. A zero numerator is allowed."}, {"topic": "Exceptions", "level": "Medium", "question": "Which handler matches a thrown string literal such as throw \"Bad\";?", "code": "", "options": ["catch (int)", "catch (const char*)", "catch (const std::string&)", "catch (const std::exception&)"], "answer": 1, "reason": "The literal is thrown as a pointer to const char. Catch matching does not convert it into a std::string."}, {"topic": "Exceptions", "level": "Medium", "question": "What does if (!(std::cin >> age)) check?", "code": "", "options": ["Whether age is negative", "Whether age is outside 0–100", "Whether reading an integer failed", "Whether age is odd"], "answer": 2, "reason": "The stream condition checks extraction success. Check the value range separately."}, {"topic": "Exceptions", "level": "Hard", "question": "Why place the try and catch inside each menu iteration in the banking project?", "code": "", "options": ["It forces all transactions to succeed", "It makes the balance reset on error", "It prevents exceptions from leaving helper functions", "A handled error can return control to the next menu iteration"], "answer": 3, "reason": "The current iteration handles the failure, then the loop can display the menu again."}, {"topic": "Exceptions", "level": "Hard", "question": "What should the retry loop do when extraction fails because it reached EOF?", "code": "", "options": ["Exit the loop or return", "Keep clearing and retrying forever", "Automatically append a newline to the stream", "Treat EOF as valid zero input"], "answer": 0, "reason": "At EOF there may be no more input. Clearing flags alone does not provide another value."}, {"topic": "Exceptions", "level": "Hard", "question": "What prints?", "code": "try {\n  try { throw 5; }\n  catch (double) { std::cout \u003c\u003c \"D\"; }\n} catch (int) { std::cout \u003c\u003c \"I\"; }", "options": ["D", "I", "DI", "Nothing"], "answer": 1, "reason": "A thrown int does not match catch(double). The outer catch(int) handles it."}, {"topic": "OOP", "level": "Easy", "question": "Which member usually reads private data without changing it?", "code": "", "options": ["Constructor", "Setter", "Getter", "Destructor"], "answer": 2, "reason": "A getter exposes a value while the data member stays private."}, {"topic": "Pointers", "level": "Hard", "question": "Which expression can legally form the end marker for int a[3]?", "code": "", "options": ["*(a + 3)", "a + 4", "a[-1]", "a + 3"], "answer": 3, "reason": "a + 3 is one past the last element. That pointer can be formed but not dereferenced."}, {"topic": "Files", "level": "Medium", "question": "What determines where a relative path like students.txt is opened?", "code": "", "options": ["The process working directory", "The location of the compiler executable", "The source file's folder in every case", "The first folder in the include path"], "answer": 0, "reason": "Relative paths are resolved from the running process's working directory."}];
+const find = id => document.getElementById(id);
+function element(tag, content, className) {
+  const node = document.createElement(tag);
+  if (content !== undefined) node.textContent = content;
+  if (className) node.className = className;
+  return node;
+}
+function snippet(content) {
+  const pre = element('pre');
+  pre.append(element('code', content));
+  return pre;
+}
+const topic = find('topic');
+const level = find('level');
+for (const chapter of chapters) {
+  const link = element('a', chapter.title, 'card');
+  link.href = '#study-' + chapter.id;
+  link.dataset.theme = chapter.theme;
+  find('paths').append(link);
+
+  const details = element('details', undefined, 'chapter');
+  details.id = 'study-' + chapter.id;
+  details.dataset.theme = chapter.theme;
+  link.addEventListener('click', () => { details.open = true; });
+  details.append(element('summary', chapter.title));
+  const grid = element('div', undefined, 'grid');
+  for (const [slides, heading, explanation] of chapter.lessons) {
+    const lesson = element('article', undefined, 'lesson');
+    lesson.append(element('div', 'Slides ' + slides, 'meta'), element('h3', heading), element('p', explanation));
+    grid.append(lesson);
+  }
+  details.append(grid, snippet(chapter.example));
+  const practice = element('button', 'Practice ' + chapter.title);
+  practice.type = 'button';
+  practice.addEventListener('click', () => {
+    topic.value = chapter.id;
+    renderQuiz();
+    find('practice').scrollIntoView();
+    topic.focus({preventScroll:true});
+  });
+  details.append(practice);
+  find('chapters').append(details);
+  topic.add(new Option(chapter.title, chapter.id));
+}
+const mode = find('mode');
+function setMode(dark) {
+  document.documentElement.dataset.mode = dark ? 'dark' : 'light';
+  mode.textContent = dark ? 'Light mode' : 'Dark mode';
+  mode.setAttribute('aria-pressed', String(dark));
+}
+try { setMode(localStorage.getItem('cpp-study-mode') === 'dark'); } catch { setMode(false); }
+mode.addEventListener('click', () => {
+  const dark = document.documentElement.dataset.mode !== 'dark';
+  setMode(dark);
+  try { localStorage.setItem('cpp-study-mode', dark ? 'dark' : 'light'); } catch {}
+});
+const questions = find('questions');
+const score = find('score');
+let current = [];
+function renderQuiz() {
+  current = bank.filter(q => (topic.value === 'all' || topic.value === q.topic) &&
+    (level.value === 'all' || level.value === q.level));
+  questions.replaceChildren();
+  score.textContent = '';
+  find('grade').disabled = false;
+  find('quiz-title').textContent = current.length + ' questions · ' + (level.value === 'all' ? 'All levels' : level.value);
+  current.forEach((q, i) => {
+    const field = element('fieldset');
+    field.append(element('legend', (i + 1) + '. ' + q.question));
+    if (level.value === 'all') field.append(element('p', q.level, 'meta'));
+    if (q.code) field.append(snippet(q.code));
+    q.options.forEach((option, j) => {
+      const label = element('label', undefined, 'option');
+      const input = element('input');
+      input.type = 'radio';
+      input.name = 'q' + i;
+      input.value = j;
+      label.append(input, element('span', 'ABCD'[j] + '. ' + option));
+      field.append(label);
+    });
+    questions.append(field);
+  });
+}
+find('quiz').addEventListener('submit', event => {
+  event.preventDefault();
+  let correct = 0;
+  let unanswered = 0;
+  current.forEach((q, i) => {
+    const field = questions.children[i];
+    const selected = field.querySelector('input:checked');
+    const answer = selected ? Number(selected.value) : -1;
+    if (answer === q.answer) correct++;
+    if (answer === -1) unanswered++;
+    field.querySelectorAll('.option').forEach((label, j) => {
+      label.firstChild.disabled = true;
+      if (j === q.answer) label.classList.add('right');
+      else if (j === answer) label.classList.add('wrong');
+    });
+    const result = answer === q.answer ? 'Correct.' : answer === -1 ? 'Unanswered.' : 'Incorrect.';
+    field.append(element('p', result + ' Answer ' + 'ABCD'[q.answer] + '. ' + q.reason, 'feedback'));
+  });
+  find('grade').disabled = true;
+  score.textContent = 'Score ' + correct + ' / ' + current.length + ' · ' + unanswered + ' unanswered';
+  score.focus();
+});
+topic.addEventListener('change', renderQuiz);
+level.addEventListener('change', renderQuiz);
+find('exceptions').addEventListener('click', () => {
+  topic.value = 'Exceptions';
+  level.value = 'all';
+  renderQuiz();
+});
+find('retry').addEventListener('click', () => {
+  renderQuiz();
+  questions.querySelector('input').focus();
+});
+renderQuiz();
+</script></body></html>
